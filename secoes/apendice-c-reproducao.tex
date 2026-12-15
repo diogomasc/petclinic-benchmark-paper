@@ -22,7 +22,7 @@ No arquivo k6/load-test.js, a função \textit{scenario} recebe o número de ope
     maxVUs: share(maxVUs),
     gracefulStop: '15s',
 \end{verbatim}
-{\par\smallskip\raggedright\footnotesize Fonte --- k6/load-test.js, linhas 49--56, com omissão do comentário.\par}
+{\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. k6/load-test.js, linhas 49--56, com omissão do comentário.\par}
 \end{minipage}\par
 
 \par\noindent\begin{minipage}{\linewidth}
@@ -34,7 +34,7 @@ const seedOwnerId = 6;
 const seedPetId = 7;
 function path(op, owner = seedOwnerId, pet = seedPetId) {
 \end{verbatim}
-{\par\smallskip\raggedright\footnotesize Fonte --- k6/load-test.js, linhas 33--34 e 96. Fragmentos da configuração e da assinatura da função.\par}
+{\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. k6/load-test.js, linhas 33--34 e 96. Fragmentos da configuração e da assinatura da função.\par}
 \end{minipage}\par
 
 No monolito, a consulta findById em SpringDataOwnerRepository.java carrega a associação owner.pets por meio de uma junção. No gateway, o método getOwnerDetails de ApiGatewayController.java encadeia a consulta do proprietário, a recuperação das visitas pelos identificadores dos animais e a composição dos resultados. A inspeção estática caracteriza os fluxos de execução previstos no código, sem quantificar a duração de cada etapa.

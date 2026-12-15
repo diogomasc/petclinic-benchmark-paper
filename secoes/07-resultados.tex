@@ -17,7 +17,7 @@ Rejeitou-se \(H_0\) para os três percentis (p ajustado = 0,001461 em cada teste
   \caption{Percentis de latência nas dez rodadas de cada implementação}
   \label{fig:figura-1}
   \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-1.png}
-  {\par\smallskip\raggedright\footnotesize Fonte --- Dados do k6. Os pontos representam rodadas e as linhas horizontais indicam as medianas. A numeração indica a posição em cada bateria, sem pareamento entre grupos.\par}
+  {\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. Dados do k6. Os pontos representam rodadas e as linhas horizontais indicam as medianas. A numeração indica a posição em cada bateria, sem pareamento entre grupos.\par}
 \end{figure}
 
 \subsection{Distribuição da latência por operação}
@@ -29,7 +29,7 @@ As curvas de distribuição acumulada das latências apresentaram dois cruzament
   \caption{Distribuição acumulada das latências individuais e ampliação da cauda}
   \label{fig:figura-2}
   \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-2.png}
-  {\par\smallskip\raggedright\footnotesize Fonte --- 36.037 requisições do monolito e 36.036 dos microsserviços. A ampliação usa somente parte dos eixos. As curvas reúnem as requisições, enquanto a Tabela 3 resume percentis calculados por rodada.\par}
+  {\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. 36.037 requisições do monolito e 36.036 dos microsserviços. A ampliação usa somente parte dos eixos. As curvas reúnem as requisições, enquanto a Tabela 3 resume percentis calculados por rodada.\par}
 \end{figure}
 
 O monolito apresentou menores valores de p50 e p95 na listagem de veterinários, no cadastro de proprietário e no registro de visitas. Os microsserviços apresentaram valores inferiores na consulta de proprietário e no cadastro de animal. No p99, registrou-se menor latência no monolito nas cinco operações (Tabela 4).
@@ -49,7 +49,7 @@ A mediana do p95 por janela aumentou de 42,31 para 88,79 ms no monolito e diminu
   \caption{Evolução dos percentis globais em janelas consecutivas de 30 s}
   \label{fig:figura-3}
   \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-3.png}
-  {\par\smallskip\raggedright\footnotesize Fonte --- Medianas dos percentis das dez rodadas. As faixas representam o intervalo interquartil entre rodadas. Os marcadores estão no centro das janelas. Os painéis têm escalas verticais próprias.\par}
+  {\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. Medianas dos percentis das dez rodadas. As faixas representam o intervalo interquartil entre rodadas. Os marcadores estão no centro das janelas. Os painéis têm escalas verticais próprias.\par}
 \end{figure}
 
 No p99, a inversão ocorreu uma janela depois. Entre 90 e 120 s, a mediana do p99 ainda foi superior nos microsserviços (76,08 contra 61,89 ms). Entre 120 e 150 s, os valores passaram a 65,30 e 69,26 ms, respectivamente. A resolução temporal da análise permitiu identificar a janela de inversão, sem determinar o instante exato do cruzamento.
@@ -69,7 +69,7 @@ Nas dez rodadas do monolito, o p95 da última janela superou o da primeira na co
   \caption{Latência por operação e volume recebido na consulta de proprietário}
   \label{fig:figura-4}
   \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-4.png}
-  {\par\smallskip\raggedright\footnotesize Fonte --- Medianas entre rodadas e intervalos interquartis. O sexto painel mostra a mediana, entre rodadas, das medianas da métrica data\_received por janela (1 kB = 1.000 bytes). As escalas variam entre painéis.\par}
+  {\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. Medianas entre rodadas e intervalos interquartis. O sexto painel mostra a mediana, entre rodadas, das medianas da métrica data\_received por janela (1 kB = 1.000 bytes). As escalas variam entre painéis.\par}
 \end{figure}
 
 Nos microsserviços, o p95 diminuiu da primeira para a última janela nas cinco operações em todas as rodadas. As reduções das medianas variaram de 57,5\% a 87,9\% (Tabela B2). Na consulta de proprietário, a mediana do volume recebido aumentou de 17,6 para 132,8 kB nos microsserviços e de 18,4 para 137,1 kB no monolito. As trajetórias de latência divergiram apesar do aumento do tráfego em ambas as implementações.
@@ -83,7 +83,7 @@ Registraram-se 37 requisições com latência superior ao p99 em cada rodada. No
   \caption{Localização dos eventos extremos e sensibilidade do p99 ao início da análise}
   \label{fig:figura-5}
   \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-5.png}
-  {\par\smallskip\raggedright\footnotesize Fonte --- À esquerda, contagem em janelas de 30 s e na borda. À direita, mediana e faixa mínimo--máximo dos p99 recalculados até o limite fixo de 300 s. O limiar da contagem à esquerda permanece o da rodada completa.\par}
+  {\par\smallskip\raggedright\footnotesize Fonte: Elaborado pelo autor. À esquerda, contagem em janelas de 30 s e na borda. À direita, mediana e faixa mínimo--máximo dos p99 recalculados até o limite fixo de 300 s. O limiar da contagem à esquerda permanece o da rodada completa.\par}
 \end{figure}
 
 \input{tabelas/tabela-6}
