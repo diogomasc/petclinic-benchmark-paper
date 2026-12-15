@@ -1,0 +1,46 @@
+\clearpage
+\setcounter{section}{3}
+\setcounter{subsection}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\section*{Apêndice c --- procedimentos de reprodução}
+
+\subsection{Programação das operações}
+
+No arquivo k6/load-test.js, a função \textit{scenario} recebe o número de operações ativas. A Listagem C1 apresenta a distribuição da taxa entre os cenários. Com cinco operações e o parâmetro \textit{rate} igual a 12, cada cenário agenda 12 chegadas a cada cinco segundos. A unidade de tempo determina a taxa efetiva por cenário.
+
+\par\noindent\begin{minipage}{\linewidth}
+\small
+\centering Listagem C1 --- Campos do executor de chegadas\par
+\raggedright
+\begin{verbatim}
+    executor: 'constant-arrival-rate',
+    rate,
+    timeUnit: `${count}s`,
+    duration: `${seconds}s`,
+    preAllocatedVUs: share(vus),
+    maxVUs: share(maxVUs),
+    gracefulStop: '15s',
+\end{verbatim}
+{\par\smallskip\raggedright\footnotesize Fonte --- k6/load-test.js, linhas 49--56, com omissão do comentário.\par}
+\end{minipage}\par
+
+\par\noindent\begin{minipage}{\linewidth}
+\small
+\centering Listagem C2 --- Identificadores usados por padrão nas rotas\par
+\raggedright
+\begin{verbatim}
+const seedOwnerId = 6;
+const seedPetId = 7;
+function path(op, owner = seedOwnerId, pet = seedPetId) {
+\end{verbatim}
+{\par\smallskip\raggedright\footnotesize Fonte --- k6/load-test.js, linhas 33--34 e 96. Fragmentos da configuração e da assinatura da função.\par}
+\end{minipage}\par
+
+No monolito, a consulta findById em SpringDataOwnerRepository.java carrega a associação owner.pets por meio de uma junção. No gateway, o método getOwnerDetails de ApiGatewayController.java encadeia a consulta do proprietário, a recuperação das visitas pelos identificadores dos animais e a composição dos resultados. A inspeção estática caracteriza os fluxos de execução previstos no código, sem quantificar a duração de cada etapa.
+
+\subsection{Cálculo e verificação}
+
+Em cada arquivo de medição, selecionaram-se os registros de business\_latency e identificou-se a operação pelo campo scenario. Calculou-se o tempo relativo, em segundos, pela diferença entre o instante de conclusão de cada requisição e o da primeira conclusão da rodada. Para o tráfego, selecionaram-se os registros de data\_received no cenário owner\_detail, com a mesma origem temporal. Em cada janela, calculou-se a mediana dos bytes recebidos por rodada e, em seguida, a mediana entre as rodadas, convertida em kB.
+
+O script complementar reproduzir.py recebe o diretório results da infraestrutura e confere os percentis dos CSVs contra os resumos JSON. Ele exporta as observações agregadas, os testes e as figuras. Os registros originais permanecem separados por arquitetura e rodada. O notebook de origem registra Python 3.14.10, NumPy 2.5.4, pandas 3.1.1 e SciPy 1.18.1.

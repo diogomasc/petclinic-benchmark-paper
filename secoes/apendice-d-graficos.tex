@@ -1,0 +1,38 @@
+\clearpage
+\setcounter{section}{4}
+\setcounter{subsection}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\section*{Apêndice d --- gráficos complementares do notebook}
+
+O mapa de calor apresenta sete estatísticas por rodada. O valor máximo de 211,70 ms ocorreu na rodada R05 do monolito, embora o p99 tenha sido superior em todas as rodadas dos microsserviços. O máximo amostral e o p99 caracterizam aspectos distintos da cauda da distribuição.
+
+\begin{figure}[H]
+  \centering
+  \caption{Distribuição dos indicadores de latência por rodada}
+  \label{fig:figura-d1}
+  \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-d1.png}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Notebook de análise do experimento. Os valores nas células estão em ms. A escala de cores é logarítmica. A linha horizontal separa as duas baterias.\par}
+\end{figure}
+
+\subsection{Perfil por operação e efeitos globais}
+
+\begin{figure}[H]
+  \centering
+  \caption{Distribuição da latência das cinco operações}
+  \label{fig:figura-d2}
+  \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-d2.png}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Notebook do experimento. O eixo vertical é logarítmico. O ponto branco marca a mediana, a barra indica o intervalo interquartil e o losango indica o p95.\par}
+\end{figure}
+
+Na consulta de proprietário e no cadastro de animal, observou-se maior concentração de latências elevadas no monolito. Nos microsserviços, a extensão superior dos diagramas de violino evidenciou a ocorrência de latências elevadas mesmo nas operações com mediana baixa. A Tabela B1 apresenta os valores correspondentes.
+
+\begin{figure}[H]
+  \centering
+  \caption{Efeitos, significância ajustada e deslocamentos estimados}
+  \label{fig:figura-d3}
+  \includegraphics[width=\linewidth,height=.70\textheight,keepaspectratio]{imagens/figura-d3.png}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Notebook do experimento. O painel esquerdo resume as oito métricas. O painel direito apresenta os deslocamentos em milissegundos e os intervalos exploratórios para os três percentis.\par}
+\end{figure}
+
+O sinal negativo de p95 indica menor latência nos microsserviços. O comprimento dos intervalos no painel direito informa a incerteza em milissegundos, enquanto os pontos do painel esquerdo descrevem a ordenação entre grupos. A Tabela A1 fornece os valores dos testes.

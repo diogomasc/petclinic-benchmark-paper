@@ -1,0 +1,25 @@
+\begin{table}[H]
+  \centering
+  \caption{Mudança do p95 entre a primeira e a última janela de 30 s}
+  \label{tab:tabela-b2}
+  \footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.21122\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10243\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12730\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.12423\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13048\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.14286\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16148\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Operação}} & {\textbf{Grupo}} & {\textbf{Inicial}} & {\textbf{Final}} & {\textbf{\(\Delta\) (ms)}} & {\textbf{\(\Delta\) (\%)}} & {\textbf{Aumentos}} \\
+    \midrule
+    {vets} & {R} & {7,32} & {4,46} & {-2,86} & {-39,0\%} & {0/10} \\
+    {vets} & {M} & {80,22} & {9,73} & {-70,50} & {-87,9\%} & {0/10} \\
+    {owner\_detail} & {R} & {23,84} & {89,62} & {65,78} & {275,9\%} & {10/10} \\
+    {owner\_detail} & {M} & {94,75} & {24,91} & {-69,84} & {-73,7\%} & {0/10} \\
+    {create\_owner} & {R} & {31,27} & {25,18} & {-6,09} & {-19,5\%} & {4/10} \\
+    {create\_owner} & {M} & {110,60} & {33,24} & {-77,37} & {-69,9\%} & {0/10} \\
+    {create\_pet} & {R} & {53,17} & {96,79} & {43,63} & {82,1\%} & {10/10} \\
+    {create\_pet} & {M} & {122,45} & {49,36} & {-73,09} & {-59,7\%} & {0/10} \\
+    {create\_visit} & {R} & {32,44} & {25,29} & {-7,14} & {-22,0\%} & {4/10} \\
+    {create\_visit} & {M} & {106,96} & {45,50} & {-61,45} & {-57,5\%} & {0/10} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Medianas dos p95 (ms) das janelas [0, 30) e [270, 300). A variação percentual usa a mediana inicial como denominador. A última coluna conta as rodadas com p95 final estritamente maior que o inicial.\par}
+\end{table}

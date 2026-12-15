@@ -1,0 +1,13 @@
+\section{Considerações finais}
+
+\subsection{Resposta à questão de pesquisa}
+
+Sob carga mista de cinco operações a 12 chegadas/s, os resultados indicam diferenças entre as distribuições por rodada dos três percentis de latência. O monolito apresenta menores valores de p50 e p99, e os microsserviços, menor p95. A direção da diferença em p95 contraria a expectativa inicial de maior latência nos microsserviços. Ainda assim, rejeita-se \(H_0\) nos três percentis, pois a hipótese alternativa bilateral admite diferenças em ambas as direções. Para a vazão útil e as quatro taxas de erro e descarte, não se rejeita \(H_0\).
+
+No monolito, o cadastro de animal e a consulta de proprietário concentram 98,9\% das requisições acima do p99 das respectivas rodadas. Nos microsserviços, 94,32\% dessas ocorrências concentram-se no primeiro minuto. Na análise exploratória, a exclusão desse minuto e dos registros de borda inverte a ordenação das implementações em p99. Conclui-se que a comparação de desempenho requer a especificação conjunta dos percentis, da janela de medição e da composição do tráfego.
+
+\subsection{Trabalhos futuros}
+
+Estudos futuros poderão intercalar aleatoriamente as execuções das duas arquiteturas, equalizar os limites de memória e variar a taxa de chegada. Para investigar a influência do estado persistido, será pertinente comparar o uso de um proprietário fixo com a distribuição das operações entre vários cadastros, registrando o número de objetos retornados.
+
+A avaliação do período de aquecimento exigirá medições de igual duração e estados iniciais comparáveis. A coleta sincronizada de rastros por serviço, tempos de execução de consultas SQL, eventos de compilação e coleta de lixo e ocupação dos \textit{pools} de conexão permitirá investigar mecanismos que a latência externa, isoladamente, não identifica.

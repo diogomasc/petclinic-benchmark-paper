@@ -1,0 +1,201 @@
+% TEMPLATE criado a partir de https://www.overleaf.com/latex/templates/modelo-canonico-de-artigo-cientifico-com-abntex2/bycmpjrpdxnr
+% outro exemplo de template latex abnt que pode ter alguns comandos interessantes
+% https://www.overleaf.com/latex/templates/template-latex-artigo-ifsp-sbv/rrcppqdrjfvc
+
+% template latex com várias dicas interessantes PPGESP/ADS
+% https://www.overleaf.com/project/56574d94291be86672c9494e
+
+% abtex2-modelo-artigo.tex, v-1.9.2 laurocesar
+% Copyright 2012-2014 by abnTeX2 group at http://abntex2.googlecode.com/
+%
+
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+% abnTeX2: Modelo de Artigo Acadêmico em conformidade com
+% ABNT NBR 6022:2003: Informação e documentação - Artigo em publicação
+% periódica científica impressa - Apresentação
+% ------------------------------------------------------------------------
+% ------------------------------------------------------------------------
+
+\documentclass[
+	% -- opções da classe memoir --
+	article,			% indica que é um artigo acadêmico
+	11pt,				% tamanho da fonte
+	oneside,			% para impressão apenas no verso. Oposto a twoside
+	a4paper,			% tamanho do papel.
+	% -- opções da classe abntex2 --
+	%chapter=TITLE,		% títulos de capítulos convertidos em letras maiúsculas
+	%section=TITLE,		% títulos de seções convertidos em letras maiúsculas
+	%subsection=TITLE,	% títulos de subseções convertidos em letras maiúsculas
+	%subsubsection=TITLE % títulos de subsubseções convertidos em letras maiúsculas
+	% -- opções do pacote babel --
+	english,			% idioma adicional para hifenização
+	brazil,				% o último idioma é o principal do documento
+	sumario=tradicional
+	]{abntex2}
+
+
+% ---
+% PACOTES
+% ---
+
+% ---
+% Pacotes fundamentais
+% ---
+\usepackage{lmodern}			% Usa a fonte Latin Modern
+\usepackage[T1]{fontenc}		% Selecao de codigos de fonte.
+\usepackage[utf8]{inputenc}		% Codificacao do documento (conversão automática dos acentos)
+\usepackage{indentfirst}		% Indenta o primeiro parágrafo de cada seção.
+\usepackage{nomencl} 			% Lista de simbolos
+\usepackage{color}				% Controle das cores
+\usepackage{graphicx}			% Inclusão de gráficos
+\usepackage{microtype} 			% para melhorias de justificação
+% ---
+
+% ---
+% Pacotes adicionais, usados apenas no âmbito do Modelo Canônico do abnteX2
+% ---
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
+% ---
+
+% ---
+% Pacotes de citações
+% ---
+\usepackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
+\usepackage[alf]{abntex2cite}	% Citações padrão ABNT
+% ---
+
+% ---
+% Configurações do pacote backref
+% Usado sem a opção hyperpageref de backref
+\renewcommand{\backrefpagesname}{Citado na(s) página(s):~}
+% Texto padrão antes do número das páginas
+\renewcommand{\backref}{}
+% Define os textos da citação
+\renewcommand*{\backrefalt}[4]{
+	\ifcase #1 %
+		Nenhuma citação no texto.%
+	\or
+		Citado na página #2.%
+	\else
+		Citado #1 vezes nas páginas #2.%
+	\fi}%
+% ---
+
+% ---
+% Informações de dados para CAPA e FOLHA DE ROSTO
+% ---
+\titulo{Monolitos e microsserviços em malha aberta:\texorpdfstring{\\}{ }
+        análise não paramétrica da latência de cauda\texorpdfstring{\\}{ }
+        e da eficiência de desempenho}
+\tituloestrangeiro{}
+\renewcommand{\maketitlehookb}{}
+\autor{Diogo Mascarenhas Ferreira Santos \and Renato Novais
+       \texorpdfstring{\andnext}{; }João Pedro Eduardo Silva Ferreira}
+\local{Salvador, Brasil}
+\data{2026}
+% alterando o aspecto da cor azul
+\definecolor{blue}{RGB}{41,5,195}
+
+% informações do PDF
+\makeatletter
+\hypersetup{
+     	%pagebackref=true,
+		pdftitle={\@title},
+		pdfauthor={\@author},
+    	pdfsubject={Desempenho de monolitos e microsserviços},
+	    pdfcreator={LaTeX with abnTeX2},
+		pdfkeywords={microsserviços, arquitetura monolítica, testes de carga, latência de cauda, estatística não paramétrica},
+		colorlinks=true,       		% false: boxed links; true: colored links
+    	linkcolor=blue,          	% color of internal links
+    	citecolor=blue,        		% color of links to bibliography
+    	filecolor=magenta,      		% color of file links
+		urlcolor=blue,
+		bookmarksdepth=4
+}
+\makeatother
+% ---
+
+% ---
+% compila o indice
+% ---
+\makeindex
+% ---
+
+% ---
+% Altera as margens padrões
+% ---
+\setlrmarginsandblock{3cm}{3cm}{*}
+\setulmarginsandblock{3cm}{3cm}{*}
+\checkandfixthelayout
+% ---
+
+% ---
+% Espaçamentos entre linhas e parágrafos
+% ---
+
+% O tamanho do parágrafo é dado por:
+\setlength{\parindent}{1.3cm}
+
+% Controle do espaçamento entre um parágrafo e outro:
+\setlength{\parskip}{0.2cm}  % tente também \onelineskip
+
+% Espaçamento simples
+\SingleSpacing
+
+% ----
+% Início do documento
+% ----
+\renewcommand{\ABNTEXcaptiondelim}{~---~}
+\begin{document}
+\setsecnumdepth{subsubsection}
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing
+
+% ----------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ----------------------------------------------------------
+
+%---
+%
+% Se desejar escrever o artigo em duas colunas, descomente a linha abaixo
+% e a linha com o texto ``FIM DE ARTIGO EM DUAS COLUNAS''.
+% \twocolumn[    		% INICIO DE ARTIGO EM DUAS COLUNAS
+%
+%---
+% página de titulo
+\maketitle
+
+\input{secoes/01-resumo}
+
+\textual
+\input{secoes/03-introducao}
+\input{secoes/04-fundamentacao-teorica}
+\input{secoes/05-trabalhos-relacionados}
+\input{secoes/06-metodologia}
+\input{secoes/07-resultados}
+\input{secoes/08-discussao}
+\input{secoes/09-consideracoes-finais}
+
+\bookmarksetup{startatroot}
+\postextual
+\input{secoes/10-referencias}
+
+% Apêndices com identificadores A1, A2, B1, B2 e D1 a D3.
+\renewcommand{\thetable}{\Alph{section}\arabic{table}}
+\renewcommand{\thefigure}{\Alph{section}\arabic{figure}}
+\renewcommand{\theHtable}{ap.\Alph{section}.\arabic{table}}
+\renewcommand{\theHfigure}{ap.\Alph{section}.\arabic{figure}}
+\renewcommand{\theHsubsection}{ap.\Alph{section}.\arabic{subsection}}
+\renewcommand{\thesubsection}{\Alph{section}.\arabic{subsection}}
+\input{secoes/apendice-a-inferencia}
+\input{secoes/apendice-b-distribuicoes}
+\input{secoes/apendice-c-reproducao}
+\input{secoes/apendice-d-graficos}
+
+\end{document}

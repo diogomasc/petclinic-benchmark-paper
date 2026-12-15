@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering
+  \caption{Latência por rodada e deslocamento estimado entre as implementações}
+  \label{tab:tabela-3}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.12423\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13355\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13355\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15217\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15524\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.30127\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Métrica}} & {\textbf{R (ms)}} & {\textbf{M (ms)}} & {\textbf{\(\delta\) de Cliff}} & {\textbf{HL (ms)}} & {\textbf{IC 95\% de HL (ms)}} \\
+    \midrule
+    {p50} & {19,65} & {23,34} & {+1,00} & {+3,71} & {[+2,37 a +5,42]} \\
+    {p95} & {74,15} & {60,11} & {\(-\)1,00} & {\(-\)14,27} & {[\(-\)17,09 a \(-\)9,97]} \\
+    {p99} & {88,90} & {99,42} & {+1,00} & {+10,70} & {[+8,28 a +12,91]} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Medianas de dez rodadas por arquitetura. R indica monolito e M, microsserviços. HL estima o deslocamento \(M - R\). Os intervalos são exploratórios. A Tabela A1 apresenta os oito testes e o Apêndice D reúne os gráficos complementares.\par}
+\end{table}

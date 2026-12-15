@@ -1,0 +1,19 @@
+\begin{table}[H]
+  \centering
+  \caption{Limites de recursos por componente}
+  \label{tab:tabela-1}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.39137\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.13663\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.23600\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.23600\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Componente}} & {\textbf{Unidades}} & {\textbf{vCPU por unidade}} & {\textbf{MiB por unidade}} \\
+    \midrule
+    {Aplicação monolítica} & {1} & {2,0} & {2.048} \\
+    {Gateway e serviços de negócio} & {4} & {0,4} & {768} \\
+    {Configuração e descoberta} & {2} & {0,2} & {512} \\
+    {MySQL em cada implantação} & {1} & {1,0} & {1.024} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Configurações do Docker Compose. Os limites agregados corresponderam a 2 vCPU e 4 GiB nos microsserviços e a 2 vCPU e 2 GiB no monolito. Excluíram-se desses totais os recursos do banco de dados.\par}
+\end{table}

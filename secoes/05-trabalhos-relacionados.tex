@@ -1,0 +1,17 @@
+\section{Trabalhos relacionados}
+
+\subsection{Desempenho em experimentos comparativos}
+
+Al-Debagy e Martinek (\citeyear{alDebagy2018}) compararam aplicações geradas com JHipster. No cenário de concorrência, o monolito apresentou vazão média cerca de 6\% superior à dos microsserviços. Em outro cenário, os autores relataram diferença média de 0,87\% no tempo de resposta. A proximidade das médias nesse segundo cenário não permite determinar o comportamento das requisições de maior latência.
+
+Freire et al. (\citeyear{freire2021}) avaliaram a migração do HRComercial e do PetClinic por meio de programação orientada a aspectos. No PetClinic, compararam uma implementação monolítica com uma topologia híbrida. Em ensaios de cinco minutos com 100 usuários, os valores de p99 foram de 1.359 e 1.637 ms, respectivamente. Com 200 usuários, os valores foram de 4.158 e 4.185 ms. A variação entre os cenários evidencia a importância de explicitar a carga, a topologia e o percentil avaliado.
+
+\subsection{Observabilidade e evolução arquitetural}
+
+Gomes et al. (\citeyear{gomes2024}) investigaram a instrumentação do TeaStore com OpenTelemetry. Nos cenários 4 a 6, os autores observaram aumento de 0,48\% no tempo de resposta com a instrumentação, nas condições de provisionamento avaliadas. A análise dos rastros permitiu identificar chamadas repetidas à camada de persistência. Tomaz et al. (\citeyear{tomaz2025}) integraram métricas, registros e rastros no ImóvelFácil e confrontaram as falhas detectadas pelo k6 com os eventos da aplicação.
+
+Gouigoux e Tamzalit (\citeyear{gouigoux2017}) discutiram a granularidade dos serviços na migração industrial da MGDIS. Lenarduzzi et al. (\citeyear{lenarduzzi2020}) acompanharam a dívida técnica durante uma migração e observaram crescimento mais lento após a transição. Esses dois estudos situam a escolha arquitetural em um horizonte de evolução que um teste de minutos não alcança.
+
+\input{tabelas/quadro-1}
+
+A contribuição deste estudo consiste em avaliar se a ordenação das implementações se mantém entre percentis, operações e intervalos de uma mesma execução sob uma programação fixa de chegadas. A comparação entre estudos requer a identificação do protocolo de geração de carga, pois uma mesma ferramenta pode implementar diferentes modelos.

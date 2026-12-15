@@ -1,0 +1,19 @@
+\section{Fundamentação teórica}
+
+\subsection{Arquitetura e composição das operações}
+
+Na arquitetura monolítica, os módulos de negócio integram uma mesma unidade de implantação. Na arquitetura distribuída, o atendimento de uma requisição pode exigir a composição de respostas de diferentes serviços. O número de chamadas e o volume de dados transferidos variam conforme a operação. Uma consulta de cadastro e uma listagem de referência, por exemplo, podem impor demandas distintas à mesma implementação \cite{richards2025}.
+
+A ISO/IEC 25010 (\citeyear{iso25010_2023}) distingue o comportamento temporal, a utilização de recursos e a capacidade no modelo de qualidade do produto. Neste estudo, a latência descreve o tempo observado pelo cliente e a vazão útil quantifica o trabalho concluído com sucesso. Os erros e descartes descrevem a confiabilidade no ensaio. Limites configurados de CPU e memória caracterizam o ambiente, mas não medem o consumo efetivo.
+
+\subsection{Geração de carga e estabilidade temporal}
+
+Em malha fechada, o início de uma operação pode depender da conclusão da anterior. Em malha aberta, um processo externo ao serviço determina as chegadas. Quando a duração das requisições aumenta, o gerador pode precisar de mais usuários virtuais simultâneos para manter a taxa programada. O número de iterações descartadas permite avaliar o cumprimento dessa programação \cite{schroeder2006}.
+
+Uma taxa fixa tampouco assegura estabilidade das latências. Aplicações Java podem passar por diferentes regimes de execução ao longo do tempo, e as próprias operações podem alterar o estado persistido. A análise por intervalos ajuda a detectar essas mudanças antes de interpretar o valor agregado \cite{georges2007}.
+
+\subsection{Percentis, cauda e unidade de análise}
+
+O percentil 95 (p95) corresponde ao tempo de resposta até o qual se concluem aproximadamente 95\% das requisições. Distribuições com medianas próximas podem apresentar diferenças expressivas na cauda. A especificação de um objetivo de nível de serviço (SLO) requer a definição conjunta do percentil, do limite de tempo e do intervalo de apuração \cite{beyer2016}.
+
+A definição da unidade experimental determina o número de observações independentes disponíveis para a inferência. Requisições de uma mesma execução compartilham processos, dados e condições do hospedeiro. Considerá-las réplicas independentes caracteriza pseudorreplicação \cite{hurlbert1984}. Neste estudo, cada rodada fornece um valor por métrica à comparação estatística. Os registros individuais permitem descrever as distribuições e localizar os eventos no tempo.

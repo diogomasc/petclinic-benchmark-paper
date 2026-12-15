@@ -1,0 +1,21 @@
+\section{Introdução}
+
+A avaliação do desempenho de serviços depende da região da distribuição de latências que se pretende caracterizar. A mediana descreve o comportamento típico das requisições. O percentil 99 (p99) delimita a parcela de maior latência, relevante para o cumprimento de objetivos de nível de serviço. Em sistemas distribuídos, a composição de chamadas pode ampliar o impacto de atrasos pouco frequentes sobre o tempo de resposta \cite{dean2013}.
+
+A decomposição de uma aplicação monolítica em microsserviços pode substituir chamadas locais por comunicação entre processos. Essa transição também modifica os mecanismos de acesso aos dados, a distribuição de recursos e o fluxo de execução das operações \cite{richards2025}. A identificação do custo específico da comunicação exige, portanto, medições que permitam distingui-lo dos demais fatores.
+
+\subsection{Problema de pesquisa}
+
+O tempo médio de resposta agrega operações de complexidade distinta e períodos de execução com diferentes distribuições de latência. Essa síntese pode ocultar variações temporais e eventos extremos. O modelo de geração de carga também influencia a interpretação dos resultados. Em malha fechada, o aumento do tempo de resposta pode reduzir a frequência de novas requisições. Em malha aberta, o agendamento das chegadas independe da conclusão das requisições anteriores \cite{schroeder2006}.
+
+Este estudo investiga duas implementações do Spring PetClinic sob carga mista em malha aberta de 12 chegadas por segundo. Em quais métricas de latência, vazão útil, erro e descarte as implementações diferem? Qual é a magnitude dessas diferenças e como elas se distribuem entre as operações e ao longo da medição?
+
+\subsection{Objetivos e escopo}
+
+\subsubsection{Objetivo geral}
+
+Comparar a latência, a vazão útil e a confiabilidade operacional do Spring PetClinic REST e do Spring PetClinic Microservices sob uma mesma programação de chegadas, levando em conta a variabilidade entre execuções.
+
+\subsubsection{Objetivos específicos}
+
+Os objetivos específicos consistem em verificar o atendimento à demanda programada, estimar a direção e a magnitude das diferenças em oito métricas e caracterizar a distribuição das latências por operação e por janela temporal. Examina-se ainda, em caráter exploratório, a sensibilidade dos percentis ao intervalo de observação. O escopo restringe-se a um perfil de tráfego e a uma taxa de chegada, sem estimativa da capacidade máxima das aplicações.

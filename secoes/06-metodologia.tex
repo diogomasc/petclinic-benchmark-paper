@@ -1,0 +1,57 @@
+\section{Metodologia}
+
+\subsection{Desenho e ambiente experimental}
+
+A coleta foi realizada em 12 de novembro de 2026, em um hospedeiro Linux x86-64, com contêineres gerenciados pelo Docker Compose. Executaram-se dez rodadas do monolito (R01--R10), seguidas de dez rodadas dos microsserviços (M01--M10), sem pareamento temporal. Antes de cada rodada, recriaram-se o ambiente e os volumes e validaram-se os dados iniciais. O tempo acumulado de medição foi de 100 minutos.
+
+No monolito, utilizaram-se o perfil MySQL e o Spring Data JPA. A implantação distribuída incluiu um gateway, três serviços de negócio e dois serviços de infraestrutura, responsáveis pela descoberta e pela configuração. Em ambas as implantações, o MySQL 8.0.40 foi executado em contêiner separado. Na variante distribuída, cada serviço de negócio utilizou um esquema próprio na mesma instância do banco de dados.
+
+\input{tabelas/tabela-1}
+
+\subsection{Operações e estado compartilhado}
+
+A carga foi distribuída uniformemente entre cinco operações de negócio. Utilizou-se o proprietário de identificador 6 nas consultas e nos cadastros de animais. No registro de visitas, utilizou-se o animal de identificador 7, vinculado ao mesmo proprietário. Esses identificadores permaneceram fixos ao longo de cada rodada, independentemente da inclusão de novos proprietários.
+
+\input{tabelas/tabela-2}
+
+Na validação inicial dos contratos, normalizou-se a representação do campo \textit{birthDate} para um formato comum de data. Durante a coleta, verificaram-se o status HTTP e os campos de conteúdo previstos no script. Na leitura composta, conferiu-se a presença dos animais e das visitas iniciais. Nas escritas, verificou-se o identificador retornado.
+
+\subsection{Protocolo de carga e coleta}
+
+\subsubsection{Aquecimento, medição e encerramento}
+
+Utilizou-se o Grafana k6 0.49.0 para executar uma fase de aquecimento de 30 s a 10 chegadas/s, seguida de uma fase de medição de 300 s a 12 chegadas/s. A aplicação permaneceu ativa entre as fases. Em ambas, distribuíram-se as chegadas entre cinco cenários do executor \textit{constant-arrival-rate}. Na medição, programaram-se 12 iterações a cada 5 s por cenário, equivalentes a 2,4 chegadas/s por operação. Configuraram-se 100 usuários virtuais iniciais e um limite agregado de 1.000.
+
+Cada iteração correspondeu a uma requisição com tempo limite de 10 s. Configurou-se um período de até 15 s para a conclusão das iterações em andamento. Após a execução, o orquestrador aguardou outros 15 s sem emitir novas chamadas antes de encerrar o ambiente. Essa pausa ocorreu após o período reservado à drenagem.
+
+\subsubsection{Métricas e critérios de inclusão}
+
+Adotou-se como medida de latência a duração da requisição HTTP registrada pelo k6, que compreendeu o envio, a espera e o recebimento da resposta. Incluíram-se na análise principal as requisições concluídas na fase de medição. Excluíram-se as verificações preliminares e o aquecimento. Calcularam-se os percentis por interpolação linear e a vazão útil pela razão entre o número de respostas válidas e os 300 s programados.
+
+Classificaram-se como erros de negócio as falhas de status HTTP ou de conteúdo. Registrou-se erro HTTP quando o status diferiu do esperado, inclusive em falhas de transporte. Respostas com status correto e conteúdo inválido foram classificadas como erros de conteúdo. Calculou-se a taxa de descarte pela razão entre as iterações não iniciadas e as 3.600 planejadas. A taxa de erro de negócio reuniu, portanto, as duas categorias de falha de resposta.
+
+\subsection{Hipóteses e inferência}
+
+Para cada métrica, formulou-se a hipótese nula (\(H_0\)) de igualdade das distribuições entre as implementações. A hipótese alternativa (\(H_1\)) admitiu diferenças em ambas as direções. Aplicou-se o teste U bilateral de Mann e Whitney (\citeyear{mann1947}) a dez valores por grupo. O teste avaliou a ordenação das observações entre os grupos. Sob formas distribucionais distintas, sua interpretação não se restringiu à comparação de medianas. Empregou-se o teste de Shapiro e Wilk (\citeyear{shapiro1965}) para diagnóstico de normalidade, sem condicionar a escolha do teste inferencial ao resultado desse diagnóstico.
+
+Aplicou-se o procedimento sequencial de Holm (\citeyear{holm1979}), com nível de significância familiar de 5\%, aos três percentis, à vazão útil e às quatro taxas. Para o teste U, empregou-se a seleção automática do método de cálculo do SciPy. Nas séries constantes, omitiu-se o diagnóstico de normalidade. Nessas séries, o valor de p igual a 1 decorreu do empate em todas as comparações e forneceu informação limitada sobre falhas raras.
+
+\subsection{Magnitude, incerteza e análise exploratória}
+
+\subsubsection{Direção e tamanho do efeito}
+
+Para cada métrica, calcularam-se as 100 diferenças cruzadas \(M_i - R_j\) entre os valores das dez rodadas dos microsserviços (M) e os das dez rodadas do monolito (R). Para a latência, valores positivos indicaram maior tempo de resposta em M. Como as diferenças compartilharam observações, o tamanho amostral permaneceu em dez rodadas por grupo.
+
+Calculou-se o delta de Cliff pela diferença entre as proporções de contrastes positivos e negativos \cite{cliff1993}. O valor absoluto de 1 indicou separação completa das amostras. A mediana das diferenças cruzadas forneceu a estimativa de Hodges--Lehmann (\citeyear{hodges1963}), expressa na unidade da métrica. Distinguiu-se essa estimativa da diferença direta entre as medianas dos grupos. Sua interpretação como deslocamento puro de localização pressupõe distribuições de forma semelhante.
+
+Para estimar a incerteza, reamostraram-se, de forma independente e com reposição, dez rodadas de cada grupo. Recalculou-se o estimador em 2.000 réplicas de \textit{bootstrap}, com semente 20261110. Os percentis 2,5 e 97,5 delimitaram os intervalos exploratórios de confiança de 95\%. Obtiveram-se intervalos individuais, sem ajuste para cobertura simultânea.
+
+\subsubsection{Distribuições e recortes temporais}
+
+Para a análise descritiva por operação, agruparam-se as requisições das dez rodadas de cada implementação. Na análise temporal, calcularam-se os percentis por rodada em janelas de 30 s. Para cada janela, obteve-se a mediana dos dez valores. Adotou-se como origem temporal a primeira conclusão de cada rodada, com resolução de um segundo. O intervalo [0, 300) excluiu os registros com tempo relativo igual ou superior a 300 s.
+
+Considerou-se extrema toda requisição cuja latência excedeu estritamente o p99 da respectiva rodada completa. Contabilizaram-se essas ocorrências por operação e por janela temporal. Na análise exploratória de sensibilidade, recalcularam-se os percentis com início em 0, 30, 60 ou 90 s e limite superior fixo de 300 s. Os intervalos compartilharam observações e não integraram a família de testes confirmatórios.
+
+\subsection{Ameaças à validade}
+
+A ordem fixa das baterias impediu separar o efeito da arquitetura de possíveis variações temporais no hospedeiro. A recriação do ambiente reduziu a persistência de estado entre rodadas. Os limites agregados de memória diferiram entre as implantações. A ausência de séries de uso de CPU e memória, de registros de coleta de lixo e de rastros internos restringiu a análise às implementações completas. A adoção de uma única taxa, de um perfil de carga e de identificadores fixos limitou a generalização dos resultados.

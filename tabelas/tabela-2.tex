@@ -1,0 +1,20 @@
+\begin{table}[H]
+  \centering
+  \caption{Correspondência das rotas HTTP, com o prefixo comum /api omitido}
+  \label{tab:tabela-2}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.28575\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.31675\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.39750\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Operação}} & {\textbf{Monolito}} & {\textbf{Microsserviços}} \\
+    \midrule
+    {GET veterinários} & {/vets} & {/vet/vets} \\
+    {GET proprietário} & {/owners/6} & {/gateway/owners/6} \\
+    {POST proprietário} & {/owners} & {/customer/owners} \\
+    {POST animal} & {/owners/6/pets} & {/customer/owners/6/pets} \\
+    {POST visita} & {/owners/6/pets/7/visits} & {/visit/owners/6/pets/7/visits} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Função path do script de carga. Os códigos esperados foram 200 nas leituras e 201 nas escritas.\par}
+\end{table}

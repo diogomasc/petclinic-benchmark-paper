@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering
+  \caption{Dispersão dos percentis entre as dez rodadas de cada implementação}
+  \label{tab:tabela-5}
+  \small
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.13051\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16458\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.16458\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19253\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.19253\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.15527\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Métrica}} & {\textbf{DP R (ms)}} & {\textbf{DP M (ms)}} & {\textbf{AIQ R (ms)}} & {\textbf{AIQ M (ms)}} & {\textbf{DP M/R}} \\
+    \midrule
+    {p50} & {0,53} & {1,76} & {0,50} & {2,62} & {3,31} \\
+    {p95} & {1,34} & {4,06} & {1,95} & {6,34} & {3,03} \\
+    {p99} & {1,70} & {3,85} & {2,52} & {2,76} & {2,26} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- DP é o desvio-padrão amostral. AIQ é a amplitude interquartil. As razões usam valores sem arredondamento prévio.\par}
+\end{table}

@@ -1,0 +1,55 @@
+\section{Discussão dos resultados}
+
+\subsection{Influência do indicador na comparação de desempenho}
+
+A comparação das médias por rodada indica menor latência nos microsserviços. A mediana dessas médias é de 26,49 ms nos microsserviços e de 28,12 ms no monolito. A comparação dos valores de p50 indica a relação inversa, com medianas de 23,34 e 19,65 ms, respectivamente. Esse contraste descritivo complementa a análise inferencial dos três percentis.
+
+A composição da carga ajuda a interpretar essa divergência. A listagem de veterinários, o cadastro de proprietário e o registro de visitas representam aproximadamente 60\% do tráfego. Nas três operações, o monolito apresenta menor p50. Em contrapartida, a consulta de proprietário e o cadastro de animal apresentam médias de 42,37 e 57,43 ms no monolito, contra 20,90 e 36,81 ms nos microsserviços. A contribuição dessas duas operações para a média global é suficiente para inverter a ordenação observada em p50.
+
+A interpretação do p95 requer considerar a distribuição conjunta das latências. O percentil de uma distribuição mista não corresponde, em geral, à média dos percentis das operações. A contagem de observações acima de um limiar comum às operações de cada rodada permite identificar a contribuição de cada uma para a cauda.
+
+\subsection{Composição da cauda extrema por operação}
+
+\input{tabelas/tabela-7}
+
+No monolito, o cadastro de animal e a consulta de proprietário concentram 366 dos 370 eventos extremos (98,9\%). Nos microsserviços, o cadastro de animal também reúne o maior número de ocorrências, seguido do registro de visitas e do cadastro de proprietário. Operações com pesos semelhantes na carga programada contribuem, portanto, de modo distinto para a cauda. A distribuição desses eventos indica quais rotas justificam investigação com instrumentação interna.
+
+\subsection{Estado da aplicação e duração do ensaio}
+
+\subsubsection{O papel dos identificadores fixos}
+
+O uso de identificadores fixos estabelece uma relação entre as operações de leitura e escrita. Os animais cadastrados pertencem ao proprietário consultado, e as visitas se acumulam em um dos animais desse proprietário. Assim, as consultas subsequentes abrangem um conjunto crescente de registros. A inclusão de novos proprietários não altera a distribuição das leituras entre os cadastros.
+
+Na implementação monolítica, a consulta de proprietário inclui o carregamento dos animais associados. Nos microsserviços, o gateway consulta o serviço de clientes, solicita as visitas dos animais e combina as respostas. O Apêndice C identifica os respectivos trechos de código. Esses fluxos são compatíveis com uma associação entre o crescimento do estado persistido e o custo de atendimento. A duração externa, contudo, não discrimina os tempos de consulta, composição de objetos, serialização e transporte.
+
+O volume de dados recebido aumenta mais de sete vezes nas duas implementações, embora o p95 da consulta apresente trajetórias opostas. O aumento do volume, isoladamente, é insuficiente para explicar a direção da diferença. A métrica representa o tráfego recebido pelo cliente e não permite determinar o número de registros no banco nem o tamanho exclusivo do corpo JSON da resposta.
+
+\subsubsection{Influência do período inicial sobre a latência de cauda}
+
+Durante o aquecimento, a mediana do p95 global é de 52,74 ms no monolito e de 207,96 ms nos microsserviços. Os valores iniciais da fase de medição permanecem elevados nos microsserviços após os 30 s de atividade prévia. A mudança de 10 para 12 chegadas/s e as escritas realizadas durante o aquecimento impedem atribuir a diferença entre as fases exclusivamente à duração da preparação.
+
+A Figura 3 apresenta comparações em janelas consecutivas de curta duração. Na Figura 5, o p99 é recalculado sobre todas as requisições do intervalo remanescente. Assim, o menor p99 dos microsserviços no recorte [60, 300) é compatível com valores superiores nas janelas entre 60 e 120 s. As observações dessas janelas representam uma fração menor do conjunto agregado.
+
+A exclusão das observações iniciais reduz a duração analisada e altera o estado da aplicação no início do recorte. O contraste caracteriza, portanto, a sensibilidade à seleção temporal. A avaliação do efeito de um aquecimento mais longo exigirá a variação controlada de sua duração, com períodos de medição de igual extensão e estados iniciais comparáveis.
+
+\subsection{Comparação com os estudos anteriores}
+
+A vantagem de vazão do monolito no cenário de concorrência de Al-Debagy e Martinek (\citeyear{alDebagy2018}) deve ser interpretada à luz do modelo de carga. Com 12 chegadas programadas por segundo, a vazão observada permanece próxima da demanda enquanto ambas as aplicações conseguem atendê-la. Nessas condições, o ensaio não discrimina a capacidade máxima de cada implementação. A estimativa desse limite exigirá o aumento progressivo da taxa e o acompanhamento de filas, perdas ou violações de metas.
+
+Freire et al. (\citeyear{freire2021}) analisaram percentis no PetClinic e relataram valores próximos de p99 sob carga de 200 usuários. As diferenças entre a topologia híbrida daquele estudo e a implantação distribuída aqui avaliada limitam a comparação direta das latências absolutas. A análise temporal complementa essa discussão ao demonstrar que a direção do contraste em p99 varia conforme o intervalo selecionado nas mesmas execuções.
+
+A identificação de chamadas repetidas por Gomes et al. (\citeyear{gomes2024}) e a associação entre falhas e registros internos por Tomaz et al. (\citeyear{tomaz2025}) evidenciam a contribuição da observabilidade para o diagnóstico de desempenho. No presente estudo, a concentração dos eventos por rota e por período delimita os pontos de interesse para a instrumentação. Estudos posteriores poderão sincronizar rastros de consulta e de composição de respostas no gateway com os intervalos de maior concentração desses eventos.
+
+\subsection{Previsibilidade e objetivos de serviço}
+
+A separação completa dos grupos resulta na mesma magnitude absoluta do delta de Cliff nos três percentis. A relevância operacional dos deslocamentos de 3,71 ms em p50 e de 14,27 ms em p95, contudo, depende da margem disponível em relação ao SLO. A definição da meta requer a especificação da operação, da janela de apuração e do percentil de interesse \cite{beyer2016}.
+
+A aplicação de um limite hipotético de 70 ms ao p95 de cada rodada classifica todas as execuções dos microsserviços abaixo desse valor e todas as do monolito acima dele. Para um limite de 92 ms em p99, a classificação se inverte. Esses limiares, definidos após a coleta para fins ilustrativos, não constituem critérios de aprovação do experimento nem asseguram o desempenho de execuções futuras.
+
+A maior dispersão entre as rodadas dos microsserviços ressalta a importância de apresentar medidas de variabilidade em conjunto com as de tendência central. A variação entre reinicializações indica a dispersão dos resultados sob as mesmas condições experimentais. A distribuição das latências em uma mesma execução caracteriza a variabilidade da espera por requisição.
+
+\subsection{Alcance das implicações arquiteturais}
+
+Uma meta aplicável desde os primeiros acessos após a implantação requer a inclusão do período inicial. Sua exclusão elimina a maior parte dos eventos extremos observados nos microsserviços. Já uma meta restrita ao atendimento após a preparação do ambiente requer um critério de prontidão definido antes da coleta. A seleção posterior do intervalo mais favorável compromete a validade dessa avaliação.
+
+A concentração de leituras e escritas em um mesmo cadastro limita a generalização dos resultados. A distribuição das operações entre diversos proprietários poderá alterar a composição da cauda. A decisão de migrar para microsserviços envolve ainda a granularidade dos serviços e a evolução do sistema, dimensões examinadas por Gouigoux e Tamzalit (\citeyear{gouigoux2017}) e Lenarduzzi et al. (\citeyear{lenarduzzi2020}) que excedem o escopo das medições de desempenho deste estudo.

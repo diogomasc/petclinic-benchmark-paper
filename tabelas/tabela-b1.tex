@@ -1,0 +1,25 @@
+\begin{table}[H]
+  \centering
+  \caption{Resumo completo das latências por operação, em milissegundos}
+  \label{tab:tabela-b1}
+  \footnotesize
+  \setlength{\tabcolsep}{2pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{>{\raggedright\arraybackslash}p{\dimexpr 0.19251\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08699\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.08699\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.09631\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10869\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.09938\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.10244\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11176\linewidth-2\tabcolsep\relax}>{\centering\arraybackslash}p{\dimexpr 0.11493\linewidth-2\tabcolsep\relax}}
+    \toprule
+    {\textbf{Operação}} & {\textbf{Grupo}} & {\textbf{N}} & {\textbf{Mín.}} & {\textbf{Média}} & {\textbf{p50}} & {\textbf{p95}} & {\textbf{p99}} & {\textbf{Máx.}} \\
+    \midrule
+    {vets} & {R} & {7206} & {2,19} & {4,43} & {4,30} & {5,88} & {7,20} & {24,11} \\
+    {vets} & {M} & {7208} & {4,85} & {12,72} & {10,27} & {22,64} & {65,22} & {161,87} \\
+    {owner\_detail} & {R} & {7208} & {8,86} & {42,37} & {40,76} & {74,13} & {88,14} & {191,95} \\
+    {owner\_detail} & {M} & {7208} & {13,16} & {20,90} & {18,03} & {29,97} & {89,42} & {168,66} \\
+    {create\_owner} & {R} & {7206} & {5,76} & {18,14} & {17,44} & {28,69} & {37,71} & {108,03} \\
+    {create\_owner} & {M} & {7207} & {8,16} & {28,87} & {25,38} & {67,45} & {100,96} & {159,60} \\
+    {create\_pet} & {R} & {7208} & {16,29} & {57,43} & {55,62} & {88,39} & {97,00} & {211,70} \\
+    {create\_pet} & {M} & {7205} & {13,12} & {36,81} & {31,42} & {82,25} & {112,77} & {175,56} \\
+    {create\_visit} & {R} & {7209} & {6,12} & {18,54} & {17,59} & {29,74} & {39,17} & {99,14} \\
+    {create\_visit} & {M} & {7208} & {10,34} & {34,31} & {30,38} & {71,15} & {104,14} & {168,92} \\
+    \bottomrule
+  \end{tabular}
+  {\par\smallskip\raggedright\footnotesize Fonte --- Requisições reunidas nas dez rodadas de cada grupo. R representa o monolito e M, os microsserviços. Os rótulos das operações correspondem, na ordem, às rotas da Tabela 2.\par}
+\end{table}
