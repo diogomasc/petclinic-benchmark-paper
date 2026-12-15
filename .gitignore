@@ -16,6 +16,3 @@
 *.run.xml
 *.synctex.gz
 *.toc
-
-# PDF gerado a partir de main.tex
-/main.pdf
