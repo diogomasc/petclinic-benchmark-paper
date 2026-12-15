@@ -14,6 +14,6 @@ Uma taxa fixa tampouco assegura estabilidade das latências. Aplicações Java p
 
 \subsection{Percentis, cauda e unidade de análise}
 
-O percentil 95 (p95) corresponde ao tempo de resposta até o qual se concluem aproximadamente 95\% das requisições. Distribuições com medianas próximas podem apresentar diferenças expressivas na cauda. A especificação de um objetivo de nível de serviço (SLO) requer a definição conjunta do percentil, do limite de tempo e do intervalo de apuração \cite{beyer2016}.
+O percentil 95 (p95) corresponde ao tempo de resposta até o qual se concluem aproximadamente 95\% das requisições. Distribuições com medianas próximas podem apresentar diferenças nos percentis superiores da distribuição. A especificação de um objetivo de nível de serviço (SLO) requer a definição conjunta do percentil, do limite de tempo e do intervalo de apuração \cite{beyer2016}.
 
 A definição da unidade experimental determina o número de observações independentes disponíveis para a inferência. Requisições de uma mesma execução compartilham processos, dados e condições do hospedeiro. Considerá-las réplicas independentes caracteriza pseudorreplicação \cite{hurlbert1984}. Neste estudo, cada rodada fornece um valor por métrica à comparação estatística. Os registros individuais permitem descrever as distribuições e localizar os eventos no tempo.

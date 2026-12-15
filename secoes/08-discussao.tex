@@ -4,7 +4,7 @@
 
 A comparação das médias por rodada indica menor latência nos microsserviços. A mediana dessas médias é de 26,49 ms nos microsserviços e de 28,12 ms no monolito. A comparação dos valores de p50 indica a relação inversa, com medianas de 23,34 e 19,65 ms, respectivamente. Esse contraste descritivo complementa a análise inferencial dos três percentis.
 
-A composição da carga ajuda a interpretar essa divergência. A listagem de veterinários, o cadastro de proprietário e o registro de visitas representam aproximadamente 60\% do tráfego. Nas três operações, o monolito apresenta menor p50. Em contrapartida, a consulta de proprietário e o cadastro de animal apresentam médias de 42,37 e 57,43 ms no monolito, contra 20,90 e 36,81 ms nos microsserviços. A contribuição dessas duas operações para a média global é suficiente para inverter a ordenação observada em p50.
+A composição da carga ajuda a interpretar essa divergência. A listagem de veterinários, o cadastro de proprietário e o registro de visitas representam aproximadamente 60\% do tráfego. Nas três operações, o monolito apresenta menor p50. Em contrapartida, a consulta de proprietário e o cadastro de animal apresentam médias de 42,37 e 57,43 ms no monolito, contra 20,90 e 36,81 ms nos microsserviços. Essas diferenças ajudam a interpretar a divergência entre a ordenação pelas médias por rodada e a observada em p50. As médias agrupadas por operação não permitem quantificar a contribuição de cada operação para a mediana das médias por rodada.
 
 A interpretação do p95 requer considerar a distribuição conjunta das latências. O percentil de uma distribuição mista não corresponde, em geral, à média dos percentis das operações. A contagem de observações acima de um limiar comum às operações de cada rodada permite identificar a contribuição de cada uma para a cauda.
 
@@ -26,7 +26,7 @@ O volume de dados recebido aumenta mais de sete vezes nas duas implementações,
 
 \subsubsection{Influência do período inicial sobre a latência de cauda}
 
-Durante o aquecimento, a mediana do p95 global é de 52,74 ms no monolito e de 207,96 ms nos microsserviços. Os valores iniciais da fase de medição permanecem elevados nos microsserviços após os 30 s de atividade prévia. A mudança de 10 para 12 chegadas/s e as escritas realizadas durante o aquecimento impedem atribuir a diferença entre as fases exclusivamente à duração da preparação.
+Durante o aquecimento, a mediana do p95 global é de 52,74 ms no monolito e de 207,96 ms nos microsserviços. Nos microsserviços, mesmo após os 30 s de aquecimento, o p95 de cada operação é maior na primeira janela de medição do que na última. A mudança de 10 para 12 chegadas/s e as escritas realizadas durante o aquecimento impedem atribuir a diferença entre as fases exclusivamente à duração da preparação.
 
 A Figura 3 apresenta comparações em janelas consecutivas de curta duração. Na Figura 5, o p99 é recalculado sobre todas as requisições do intervalo remanescente. Assim, o menor p99 dos microsserviços no recorte [60, 300) é compatível com valores superiores nas janelas entre 60 e 120 s. As observações dessas janelas representam uma fração menor do conjunto agregado.
 
@@ -34,7 +34,7 @@ A exclusão das observações iniciais reduz a duração analisada e altera o es
 
 \subsection{Comparação com os estudos anteriores}
 
-A vantagem de vazão do monolito no cenário de concorrência de Al-Debagy e Martinek (\citeyear{alDebagy2018}) deve ser interpretada à luz do modelo de carga. Com 12 chegadas programadas por segundo, a vazão observada permanece próxima da demanda enquanto ambas as aplicações conseguem atendê-la. Nessas condições, o ensaio não discrimina a capacidade máxima de cada implementação. A estimativa desse limite exigirá o aumento progressivo da taxa e o acompanhamento de filas, perdas ou violações de metas.
+A maior vazão observada no monolito no cenário de concorrência de Al-Debagy e Martinek (\citeyear{alDebagy2018}) deve ser interpretada à luz do modelo de carga. Com 12 chegadas programadas por segundo, a vazão observada permanece próxima da demanda enquanto ambas as aplicações conseguem atendê-la. Nessas condições, o ensaio não discrimina a capacidade máxima de cada implementação. A estimativa desse limite exigirá o aumento progressivo da taxa e o acompanhamento de filas, perdas ou violações de metas.
 
 Freire et al. (\citeyear{freire2021}) analisaram percentis no PetClinic e relataram valores próximos de p99 sob carga de 200 usuários. As diferenças entre a topologia híbrida daquele estudo e a implantação distribuída aqui avaliada limitam a comparação direta das latências absolutas. A análise temporal complementa essa discussão ao demonstrar que a direção do contraste em p99 varia conforme o intervalo selecionado nas mesmas execuções.
 
@@ -46,7 +46,7 @@ A separação completa dos grupos resulta na mesma magnitude absoluta do delta d
 
 A aplicação de um limite hipotético de 70 ms ao p95 de cada rodada classifica todas as execuções dos microsserviços abaixo desse valor e todas as do monolito acima dele. Para um limite de 92 ms em p99, a classificação se inverte. Esses limiares, definidos após a coleta para fins ilustrativos, não constituem critérios de aprovação do experimento nem asseguram o desempenho de execuções futuras.
 
-A maior dispersão entre as rodadas dos microsserviços ressalta a importância de apresentar medidas de variabilidade em conjunto com as de tendência central. A variação entre reinicializações indica a dispersão dos resultados sob as mesmas condições experimentais. A distribuição das latências em uma mesma execução caracteriza a variabilidade da espera por requisição.
+A maior dispersão entre as rodadas dos microsserviços indica a necessidade de apresentar medidas de variabilidade em conjunto com as de tendência central. A variação entre reinicializações indica a dispersão dos resultados sob as mesmas condições experimentais. A distribuição das latências em uma mesma execução caracteriza a variabilidade da espera por requisição.
 
 \subsection{Alcance das implicações arquiteturais}
 

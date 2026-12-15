@@ -2,7 +2,7 @@
 
 \subsection{Desenho e ambiente experimental}
 
-A coleta foi realizada em 12 de novembro de 2026, em um hospedeiro Linux x86-64, com contêineres gerenciados pelo Docker Compose. Executaram-se dez rodadas do monolito (R01--R10), seguidas de dez rodadas dos microsserviços (M01--M10), sem pareamento temporal. Antes de cada rodada, recriaram-se o ambiente e os volumes e validaram-se os dados iniciais. O tempo acumulado de medição foi de 100 minutos.
+A coleta foi realizada em um hospedeiro Linux x86-64, com contêineres gerenciados pelo Docker Compose. Executaram-se dez rodadas do monolito (R01--R10), seguidas de dez rodadas dos microsserviços (M01--M10), sem pareamento temporal. Antes de cada rodada, recriaram-se o ambiente e os volumes e validaram-se os dados iniciais. O tempo acumulado de medição foi de 100 minutos.
 
 No monolito, utilizaram-se o perfil MySQL e o Spring Data JPA. A implantação distribuída incluiu um gateway, três serviços de negócio e dois serviços de infraestrutura, responsáveis pela descoberta e pela configuração. Em ambas as implantações, o MySQL 8.0.40 foi executado em contêiner separado. Na variante distribuída, cada serviço de negócio utilizou um esquema próprio na mesma instância do banco de dados.
 
@@ -54,4 +54,4 @@ Considerou-se extrema toda requisição cuja latência excedeu estritamente o p9
 
 \subsection{Ameaças à validade}
 
-A ordem fixa das baterias impediu separar o efeito da arquitetura de possíveis variações temporais no hospedeiro. A recriação do ambiente reduziu a persistência de estado entre rodadas. Os limites agregados de memória diferiram entre as implantações. A ausência de séries de uso de CPU e memória, de registros de coleta de lixo e de rastros internos restringiu a análise às implementações completas. A adoção de uma única taxa, de um perfil de carga e de identificadores fixos limitou a generalização dos resultados.
+A ordem fixa das baterias constitui uma ameaça à validade interna \cite{wohlin2012}. Como todas as rodadas do monolito antecederam as dos microsserviços, não foi possível separar as diferenças entre implementações de possíveis variações temporais no hospedeiro. A recriação do ambiente reduziu a persistência de estado entre rodadas, mas não garante a independência entre elas pressuposta na análise inferencial. Os limites agregados de memória diferiram entre as implantações. A ausência de séries de uso de CPU e memória, de registros de coleta de lixo e de rastros internos restringiu a análise às implementações completas. A adoção de uma única taxa, de um perfil de carga e de identificadores fixos limitou a generalização dos resultados.

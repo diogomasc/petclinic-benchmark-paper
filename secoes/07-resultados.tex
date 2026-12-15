@@ -4,7 +4,7 @@
 
 As vinte rodadas totalizaram 1.453.520 registros de métricas e 72.073 requisições concluídas. A duração observada variou de 300,058 a 300,101 s no monolito e de 300,022 a 300,039 s nos microsserviços. Registraram-se de 3.603 a 3.605 conclusões por rodada. O total excedeu em 73 as 72.000 requisições planejadas, dentro da tolerância de até cinco chegadas adicionais por rodada prevista na validação do agendador.
 
-Todas as requisições iniciadas atenderam aos critérios de validação. Não se registraram descartes. A vazão útil mediana foi de 12,013 req/s no monolito e de 12,010 req/s nos microsserviços. Os valores excederam ligeiramente a taxa nominal em razão das conclusões adicionais contabilizadas nos 300 s programados. Não se detectou diferença de vazão (p ajustado = 1,000). Esse resultado não demonstrou equivalência entre as capacidades máximas.
+Todas as requisições iniciadas atenderam aos critérios de validação. Não se registraram descartes. A vazão útil mediana foi de 12,013 req/s no monolito e de 12,010 req/s nos microsserviços. Essas medianas excederam a taxa nominal em 0,013 e 0,010 req/s, respectivamente, em razão das conclusões adicionais contabilizadas nos 300 s programados. Não se detectou diferença de vazão (p ajustado = 1,000). Esse resultado não demonstrou equivalência entre as capacidades máximas.
 
 \subsection{Comparação inferencial das latências}
 
@@ -22,7 +22,7 @@ Rejeitou-se \(H_0\) para os três percentis (p ajustado = 0,001461 em cada teste
 
 \subsection{Distribuição da latência por operação}
 
-A distribuição acumulada das latências apresentou dois cruzamentos relevantes para a comparação dos percentis (Figura 2). O monolito atingiu 50\% das conclusões em menor tempo. Para 95\% das conclusões, os microsserviços apresentaram menor tempo de resposta. Ao se atingir a fração de 99\%, a ordenação voltou a favorecer o monolito.
+As curvas de distribuição acumulada das latências apresentaram dois cruzamentos associados às inversões de ordenação entre os percentis analisados (Figura 2). O monolito atingiu 50\% das conclusões em menor tempo. Para 95\% das conclusões, os microsserviços apresentaram menor tempo de resposta. Em p99, o monolito voltou a apresentar menor latência.
 
 \begin{figure}[H]
   \centering
